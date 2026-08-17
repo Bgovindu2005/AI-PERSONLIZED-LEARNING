@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LearnAI | Personalized Learning</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f8faff;
+            color: #172033;
+            overflow-x: hidden;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            width: 100%;
+            height: 76px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(15px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            position: fixed;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #edf0f7;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #635bff, #8c7cff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 20px;
+        }
+
+        .logo span {
+            color: #635bff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555d70;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: #635bff;
+        }
+
+        .nav-button {
+            text-decoration: none;
+            background: #635bff;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(99, 91, 255, .25);
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 800px;
+            padding: 150px 7% 90px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            background:
+                radial-gradient(circle at 85% 25%, #e4e1ff 0, transparent 25%),
+                radial-gradient(circle at 10% 70%, #dff5ff 0, transparent 25%),
+                #f8faff;
+        }
+
+        .hero-content {
+            max-width: 620px;
+        }
+
+        .small-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #eeedff;
+            color: #635bff;
+            padding: 9px 15px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #635bff;
+        }
+
+        .hero-description {
+            color: #667085;
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 580px;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .primary {
+            border: none;
+            background: #635bff;
+            color: white;
+            padding: 15px 26px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(99, 91, 255, .3);
+        }
+
+        .primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .secondary {
+            background: white;
+            color: #252b3a;
+            border: 1px solid #e2e5ec;
+            padding: 15px 26px;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .hero-trust {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatars {
+            display: flex;
+        }
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: #ddd;
+            border: 3px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: -7px;
+            font-size: 14px;
+        }
+
+        .avatar:first-child {
+            margin-left: 0;
+        }
+
+        .trust-text {
+            font-size: 13px;
+            color: #737b8c;
+        }
+
+        /* ================= AI DASHBOARD ================= */
+
+        .hero-dashboard {
+            width: 510px;
+            min-width: 510px;
+            background: white;
+            border: 1px solid #e8eaf2;
+            border-radius: 22px;
+            padding: 25px;
+            box-shadow: 0 30px 70px rgba(37, 42, 75, .12);
+            transform: rotate(1deg);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(1deg);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(1deg);
+            }
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .student {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .student-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: #eeedff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+        }
+
+        .student h3 {
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .student p {
+            color: #8a91a0;
+            font-size: 12px;
+        }
+
+        .streak {
+            background: #fff5dc;
+            color: #b87800;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .dashboard-title {
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .progress-card {
+            border: 1px solid #edf0f5;
+            border-radius: 14px;
+            padding: 17px;
+            margin-bottom: 12px;
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .progress-top span {
+            color: #555d70;
+        }
+
+        .progress-top strong {
+            color: #635bff;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 7px;
+            background: #edf0f5;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #635bff, #8d83ff);
+        }
+
+        .ai-box {
+            margin-top: 18px;
+            padding: 18px;
+            background: linear-gradient(135deg, #f0efff, #f7f5ff);
+            border-radius: 14px;
+            border: 1px solid #e5e2ff;
+        }
+
+        .ai-label {
+            color: #635bff;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .ai-box p {
+            color: #596174;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* ================= GENERAL ================= */
+
+        section {
+            padding: 100px 7%;
+        }
+
+        .section-header {
+            max-width: 700px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .section-label {
+            color: #635bff;
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .section-header h2 {
+            font-size: 42px;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            color: #737b8c;
+            line-height: 1.7;
+        }
+
+        /* ================= STATS ================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            background: white;
+            border-top: 1px solid #edf0f5;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 45px 20px;
+            border-right: 1px solid #edf0f5;
+        }
+
+        .stat:last-child {
+            border-right: none;
+        }
+
+        .stat h2 {
+            color: #635bff;
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .stat p {
+            color: #777f90;
+            font-size: 14px;
+        }
+
+        /* ================= FEATURES ================= */
+
+        .features {
+            margin-top: 55px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .feature {
+            background: white;
+            border: 1px solid #e9ebf2;
+            border-radius: 18px;
+            padding: 30px;
+            transition: .3s;
+        }
+
+        .feature:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 20px 45px rgba(30, 40, 80, .09);
+        }
+
+        .feature-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: #eeedff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 23px;
+            margin-bottom: 22px;
+        }
+
+        .feature h3 {
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .feature p {
+            color: #737b8c;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* ================= HOW IT WORKS ================= */
+
+        .how-section {
+            background: white;
+        }
+
+        .steps {
+            margin-top: 60px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .step {
+            position: relative;
+            text-align: center;
+        }
+
+        .step-number {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 20px;
+            background: #635bff;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 19px;
+            box-shadow: 0 10px 25px rgba(99, 91, 255, .25);
+        }
+
+        .step h3 {
+            margin-bottom: 10px;
+        }
+
+        .step p {
+            color: #737b8c;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* ================= DASHBOARD SECTION ================= */
+
+        .dashboard-section {
+            background: #f4f5ff;
+        }
+
+        .big-dashboard {
+            max-width: 1100px;
+            margin: 55px auto 0;
+            background: white;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 20px 60px rgba(40, 45, 90, .1);
+        }
+
+        .big-dashboard-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .big-dashboard-top h3 {
+            font-size: 21px;
+            margin-bottom: 5px;
+        }
+
+        .big-dashboard-top p {
+            color: #858c9c;
+            font-size: 13px;
+        }
+
+        .week {
+            display: flex;
+            gap: 5px;
+        }
+
+        .week span {
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-size: 12px;
+            color: #777f90;
+        }
+
+        .week .active {
+            background: #635bff;
+            color: white;
+        }
+
+        .dashboard-columns {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        .chart-card,
+        .goal-card {
+            border: 1px solid #edf0f5;
+            border-radius: 15px;
+            padding: 22px;
+        }
+
+        .chart-card h4,
+        .goal-card h4 {
+            margin-bottom: 20px;
+        }
+
+        .chart {
+            height: 220px;
+            display: flex;
+            align-items: end;
+            justify-content: space-around;
+            gap: 15px;
+            border-bottom: 1px solid #e8ebf2;
+        }
+
+        .chart-bar {
+            width: 35px;
+            background: linear-gradient(to top, #635bff, #aaa4ff);
+            border-radius: 7px 7px 0 0;
+        }
+
+        .days {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 10px;
+            color: #8a91a0;
+            font-size: 11px;
+        }
+
+        .goal {
+            margin-bottom: 18px;
+        }
+
+        .goal-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .goal-bar {
+            height: 7px;
+            background: #edf0f5;
+            border-radius: 10px;
+        }
+
+        .goal-fill {
+            height: 100%;
+            background: #635bff;
+            border-radius: 10px;
+        }
+
+        /* ================= PERSONALIZED ================= */
+
+        .personalized {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .personalized-content {
+            flex: 1;
+        }
+
+        .personalized-content h2 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .personalized-content p {
+            color: #737b8c;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .check-list {
+            list-style: none;
+        }
+
+        .check-list li {
+            margin: 17px 0;
+            font-size: 15px;
+        }
+
+        .check-list li::before {
+            content: "✓";
+            width: 23px;
+            height: 23px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            background: #eeedff;
+            color: #635bff;
+            border-radius: 50%;
+            margin-right: 12px;
+            font-weight: bold;
+        }
+
+        .personalized-card {
+            flex: 1;
+            background: linear-gradient(145deg, #635bff, #847bff);
+            color: white;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 25px 60px rgba(99, 91, 255, .25);
+        }
+
+        .personalized-card .quote {
+            font-size: 20px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .recommendation {
+            background: rgba(255, 255, 255, .13);
+            border: 1px solid rgba(255, 255, 255, .2);
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .recommendation small {
+            opacity: .75;
+        }
+
+        .recommendation h3 {
+            margin: 7px 0;
+        }
+
+        /* ================= CTA ================= */
+
+        .cta {
+            margin: 0 7% 90px;
+            padding: 80px 30px;
+            border-radius: 25px;
+            text-align: center;
+            color: white;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255, 255, 255, .15), transparent 25%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, .1), transparent 25%),
+                #171c2e;
+        }
+
+        .cta h2 {
+            font-size: 44px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            color: #aeb5c5;
+            margin-bottom: 30px;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #111625;
+            color: white;
+            padding: 55px 7% 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            padding-bottom: 35px;
+            border-bottom: 1px solid #292f40;
+        }
+
+        .footer-brand {
+            max-width: 350px;
+        }
+
+        .footer-brand p {
+            color: #8991a3;
+            line-height: 1.7;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 70px;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            display: block;
+            text-decoration: none;
+            color: #8991a3;
+            margin: 10px 0;
+            font-size: 13px;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #70788b;
+            font-size: 12px;
+            padding-top: 25px;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:1000px) {
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content {
+                max-width: 750px;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons,
+            .hero-trust {
+                justify-content: center;
+            }
+
+            .hero-dashboard {
+                width: 100%;
+                max-width: 510px;
+                min-width: 0;
+            }
+
+            .features {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .personalized {
+                flex-direction: column;
+            }
+
+            .dashboard-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:700px) {
+
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .nav-button {
+                padding: 10px 15px;
+            }
+
+            .hero {
+                padding: 130px 5% 70px;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .hero-description {
+                font-size: 16px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .hero-dashboard {
+                transform: none;
+                animation: none;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stat {
+                border-bottom: 1px solid #edf0f5;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
+                font-size: 32px;
+            }
+
+            .personalized-content h2 {
+                font-size: 32px;
+            }
+
+            .cta {
+                margin: 0 5% 60px;
+            }
+
+            .cta h2 {
+                font-size: 32px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+
+            .footer-links {
+                gap: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <div class="logo-icon">✦</div>
+            Learn<span>AI</span>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how">How It Works</a></li>
+            <li><a href="#dashboard">Dashboard</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+
+        <a href="#start" class="nav-button">Get Started</a>
+
+    </nav>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="small-badge">
+                ✨ AI-Powered Personalized Education
+            </div>
+
+            <h1>
+                Your learning.
+                <span>Your way.</span>
+            </h1>
+
+            <p class="hero-description">
+                LearnAI uses artificial intelligence to understand
+                how you learn, identify your strengths and weaknesses,
+                and create a personalized learning experience just for you.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="primary" onclick="startLearning()">
+                    Start Learning →
+                </button>
+
+                <button class="secondary" onclick="showHow()">
+                    Explore Platform
+                </button>
+
+            </div>
+
+            <div class="hero-trust">
+
+                <div class="avatars">
+                    <div class="avatar">👩</div>
+                    <div class="avatar">👨</div>
+                    <div class="avatar">👩‍💻</div>
+                    <div class="avatar">👨‍💻</div>
+                </div>
+
+                <div class="trust-text">
+                    Built for students who want to learn smarter.
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DASHBOARD -->
+
+        <div class="hero-dashboard">
+
+            <div class="dashboard-header">
+
+                <div class="student">
+
+                    <div class="student-avatar">
+                        👨‍🎓
+                    </div>
+
+                    <div>
+                        <h3>Welcome back, Alex!</h3>
+                        <p>Your personalized dashboard</p>
+                    </div>
+
+                </div>
+
+                <div class="streak">
+                    🔥 7 day streak
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-title">
+                <strong>Your Learning Progress</strong>
+            </div>
+
+
+            <div class="progress-card">
+
+                <div class="progress-top">
+                    <span>Java Programming</span>
+                    <strong>82%</strong>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width:82%"></div>
+                </div>
+
+            </div>
+
+
+            <div class="progress-card">
+
+                <div class="progress-top">
+                    <span>Data Structures</span>
+                    <strong>68%</strong>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width:68%"></div>
+                </div>
+
+            </div>
+
+
+            <div class="progress-card">
+
+                <div class="progress-top">
+                    <span>Database Management</span>
+                    <strong>75%</strong>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width:75%"></div>
+                </div>
+
+            </div>
+
+
+            <div class="ai-box">
+
+                <div class="ai-label">
+                    ✦ AI RECOMMENDATION
+                </div>
+
+                <p>
+                    Your Java performance is strong.
+                    Focus on <b>Data Structures</b> today
+                    to improve your weak areas.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= STATS ================= -->
+
+    <div class="stats">
+
+        <div class="stat">
+            <h2>10K+</h2>
+            <p>Learning Sessions</p>
+        </div>
+
+        <div class="stat">
+            <h2>95%</h2>
+            <p>Student Engagement</p>
+        </div>
+
+        <div class="stat">
+            <h2>4.9/5</h2>
+            <p>Learning Experience</p>
+        </div>
+
+        <div class="stat">
+            <h2>24/7</h2>
+            <p>AI Learning Support</p>
+        </div>
+
+    </div>
+
+
+    <!-- ================= FEATURES ================= -->
+
+    <section id="features">
+
+        <div class="section-header">
+
+            <div class="section-label">
+                Powerful Features
+            </div>
+
+            <h2>
+                Education that understands you
+            </h2>
+
+            <p>
+                Instead of giving every student the same learning path,
+                LearnAI adapts education according to individual needs.
+            </p>
+
+        </div>
+
+
+        <div class="features">
+
+            <div class="feature">
+
+                <div class="feature-icon">🧠</div>
+
+                <h3>AI Personalization</h3>
+
+                <p>
+                    AI analyzes your learning behavior and creates
+                    a unique learning path based on your needs.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">🎯</div>
+
+                <h3>Smart Recommendations</h3>
+
+                <p>
+                    Know exactly what topic to study next based
+                    on your current performance.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">📊</div>
+
+                <h3>Progress Analytics</h3>
+
+                <p>
+                    Visualize your learning progress and understand
+                    where you are improving.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">🤖</div>
+
+                <h3>AI Tutor</h3>
+
+                <p>
+                    Ask questions and receive simple explanations
+                    whenever you need help.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">⚡</div>
+
+                <h3>Adaptive Learning</h3>
+
+                <p>
+                    Learn faster through concepts you understand
+                    and spend more time on difficult topics.
+                </p>
+
+            </div>
+
+
+            <div class="feature">
+
+                <div class="feature-icon">🏆</div>
+
+                <h3>Better Outcomes</h3>
+
+                <p>
+                    Build confidence, improve understanding,
+                    and achieve better academic results.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= HOW IT WORKS ================= -->
+
+    <section class="how-section" id="how">
+
+        <div class="section-header">
+
+            <div class="section-label">
+                Simple Process
+            </div>
+
+            <h2>
+                How LearnAI works
+            </h2>
+
+            <p>
+                Four simple steps transform traditional learning
+                into a personalized experience.
+            </p>
+
+        </div>
+
+
+        <div class="steps">
+
+            <div class="step">
+
+                <div class="step-number">01</div>
+
+                <h3>Assess</h3>
+
+                <p>
+                    Complete a short assessment to measure
+                    your current knowledge.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">02</div>
+
+                <h3>Analyze</h3>
+
+                <p>
+                    AI analyzes your answers and identifies
+                    strengths and weak areas.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">03</div>
+
+                <h3>Personalize</h3>
+
+                <p>
+                    Your learning path is automatically
+                    customized according to your needs.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">04</div>
+
+                <h3>Improve</h3>
+
+                <p>
+                    Continue learning while AI adjusts
+                    your recommendations over time.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= DASHBOARD ================= -->
+
+    <section class="dashboard-section" id="dashboard">
+
+        <div class="section-header">
+
+            <div class="section-label">
+                Student Dashboard
+            </div>
+
+            <h2>
+                See your progress clearly
+            </h2>
+
+            <p>
+                Your dashboard turns learning data into
+                meaningful insights.
+            </p>
+
+        </div>
+
+
+        <div class="big-dashboard">
+
+            <div class="big-dashboard-top">
+
+                <div>
+                    <h3>Learning Analytics</h3>
+                    <p>Your weekly learning activity</p>
+                </div>
+
+                <div class="week">
+
+                    <span class="active">Week</span>
+                    <span>Month</span>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-columns">
+
+                <div class="chart-card">
+
+                    <h4>Study Activity</h4>
+
+                    <div class="chart">
+
+                        <div class="chart-bar" style="height:35%"></div>
+                        <div class="chart-bar" style="height:52%"></div>
+                        <div class="chart-bar" style="height:44%"></div>
+                        <div class="chart-bar" style="height:70%"></div>
+                        <div class="chart-bar" style="height:60%"></div>
+                        <div class="chart-bar" style="height:88%"></div>
+                        <div class="chart-bar" style="height:76%"></div>
+
+                    </div>
+
+                    <div class="days">
+
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                        <span>Sun</span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="goal-card">
+
+                    <h4>Subject Mastery</h4>
+
+
+                    <div class="goal">
+
+                        <div class="goal-top">
+                            <span>Java</span>
+                            <strong>82%</strong>
+                        </div>
+
+                        <div class="goal-bar">
+                            <div class="goal-fill" style="width:82%"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="goal">
+
+                        <div class="goal-top">
+                            <span>DSA</span>
+                            <strong>68%</strong>
+                        </div>
+
+                        <div class="goal-bar">
+                            <div class="goal-fill" style="width:68%"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="goal">
+
+                        <div class="goal-top">
+                            <span>DBMS</span>
+                            <strong>75%</strong>
+                        </div>
+
+                        <div class="goal-bar">
+                            <div class="goal-fill" style="width:75%"></div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="goal">
+
+                        <div class="goal-top">
+                            <span>Algorithms</span>
+                            <strong>61%</strong>
+                        </div>
+
+                        <div class="goal-bar">
+                            <div class="goal-fill" style="width:61%"></div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PERSONALIZED ================= -->
+
+    <section id="about">
+
+        <div class="personalized">
+
+            <div class="personalized-content">
+
+                <div class="section-label">
+                    Personalized Education
+                </div>
+
+                <h2>
+                    Everyone learns differently.
+                    Your education should too.
+                </h2>
+
+                <p>
+                    Traditional education often follows one path for
+                    everyone. LearnAI changes that by continuously
+                    adapting your learning experience based on your
+                    knowledge, pace and performance.
+                </p>
+
+
+                <ul class="check-list">
+
+                    <li>Identify your strongest subjects</li>
+
+                    <li>Find topics that need improvement</li>
+
+                    <li>Generate personalized study plans</li>
+
+                    <li>Adapt difficulty based on performance</li>
+
+                    <li>Track improvement over time</li>
+
+                </ul>
+
+            </div>
+
+
+            <div class="personalized-card">
+
+                <div class="quote">
+                    "The goal isn't to make students
+                    learn faster. It's to help every student
+                    learn better."
+                </div>
+
+
+                <div class="recommendation">
+
+                    <small>AI LEARNING PLAN</small>
+
+                    <h3>Today's Recommendation</h3>
+
+                    <p>
+                        Focus on Arrays & Hashing
+                        for the next 30 minutes.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CTA ================= -->
+
+    <div class="cta" id="start">
+
+        <h2>
+            Start learning your way.
+        </h2>
+
+        <p>
+            Discover a smarter, more personalized
+            approach to education.
+        </p>
+
+        <button class="primary" onclick="startLearning()">
+            Start Your Journey →
+        </button>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="footer-brand">
+
+                <div class="logo">
+                    <div class="logo-icon">✦</div>
+                    Learn<span>AI</span>
+                </div>
+
+                <p>
+                    An AI-powered personalized learning platform
+                    designed to help every student learn better,
+                    at their own pace.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <div>
+
+                    <h4>Platform</h4>
+
+                    <a href="#features">Features</a>
+                    <a href="#dashboard">Dashboard</a>
+                    <a href="#how">How It Works</a>
+
+                </div>
+
+
+                <div>
+
+                    <h4>Learn</h4>
+
+                    <a href="#about">Personalization</a>
+                    <a href="#features">AI Tutor</a>
+                    <a href="#dashboard">Analytics</a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="copyright">
+
+            © 2026 LearnAI. AI-Powered Personalized Learning.
+
+        </div>
+
+    </footer>
+
+
+    <script>
+
+        function startLearning() {
+
+            alert(
+                "Welcome to LearnAI! 🚀\n\n" +
+                "Your personalized learning journey is ready to begin."
+            );
+
+        }
+
+        function showHow() {
+
+            document
+                .getElementById("how")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+        }
+
+    </script>
+
+</body>
+
+</html>
